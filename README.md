@@ -5,6 +5,18 @@
 
 포트폴리오 v1은 **가상 데이터센터 한 곳의 수전전압 검토**에 집중합니다. 합성 사례의 로컬·오프라인 시연이며, 실제 제품 선정이나 업무시간 절감의 증거는 아직 아닙니다.
 
+### One candidate, three decisions
+
+A local demo checks one voltage requirement against a fictional 24 kV candidate. The reviewer can see why a previously accepted comparison may need another look.
+
+| Revision | Current evidence | Result for this one condition |
+| --- | --- | --- |
+| R1 | 22.9 kV documented | Meets the condition |
+| R2 | Current evidence missing | Request the current document |
+| R3 | 33 kV documented | Does not meet the condition |
+
+This synthetic example does not establish real equipment suitability.
+
 ## 먼저 볼 것
 
 - [3분 시연 대본과 실행 안내](docs/portfolio/b2b-portfolio-v1.md)
