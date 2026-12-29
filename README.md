@@ -5,6 +5,12 @@
 
 포트폴리오 v1은 **가상 데이터센터 한 곳의 수전전압 검토**에 집중합니다. 합성 사례의 로컬·오프라인 시연이며, 실제 제품 선정이나 업무시간 절감의 증거는 아직 아닙니다.
 
+### 최신 문서와 대장이 다르면
+
+[30개 모의 문서와 실행 방법](eval/fixtures/voltage-review/) · [재현 테스트](tests/voltage-review.test.mjs)
+
+최신 문서는 33 kV, 대장은 22.9 kV인데 24 kV 후보가 적합으로 통과하던 사례를 수정했습니다. 단위를 맞춘 뒤 두 값이 같은지 먼저 확인합니다. AI로 작성한 고정 추출 결과와 판정 규칙을 함께 재생합니다. 이 예시는 독립 성능 평가가 아닙니다.
+
 ### One candidate, three decisions
 
 A local demo checks one voltage requirement against a fictional 24 kV candidate. The reviewer can see why a previously accepted comparison may need another look.

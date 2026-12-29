@@ -275,7 +275,12 @@ function evaluateRequirement(requirement, productFamilyId, opportunity, registry
       reasons.push(reason(applicability.code, requirement.requirementId, 'PROJECT', [claim.claimId]));
       return { state: 'UNKNOWN', reasons, projectClaimIds, capabilityClaimIds: [] };
     }
-    const projectValueMatch = claim.value.key === requirement.key && compareValues(claim.value, requirement.value, requirement.operator);
+    // A single documented input voltage must describe the same setpoint.
+    // GTE belongs to product capability vs. requirement, never transcription.
+    const voltage = requirement.key === 'incoming_voltage' && requirement.value.type === 'QUANTITY';
+    const projectValueMatch = claim.value.key === requirement.key &&
+      (!voltage || claim.value.type === 'QUANTITY') &&
+      compareValues(claim.value, requirement.value, voltage ? 'EQ' : requirement.operator);
     if (!projectValueMatch.evaluable || !projectValueMatch.matched) {
       reasons.push(reason('PROJECT_FACT_UNVERIFIED', requirement.requirementId, 'PROJECT', [claim.claimId]));
       return { state: 'UNKNOWN', reasons, projectClaimIds, capabilityClaimIds: [] };
